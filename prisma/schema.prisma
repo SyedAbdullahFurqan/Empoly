@@ -1,0 +1,104 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+// model User {
+//   id        Int      @id @default(autoincrement())
+//   email     String   @unique
+//   name      String?
+//   password  String
+// role      String   @default("employee")
+// }
+// model Employee {
+//   id         Int      @id @default(autoincrement())
+//   name       String
+//   position   String
+//   department String
+// phone     String?
+// Date  DateTime @default(now())
+
+// status    String @default("active")
+// description String?
+  
+// }
+
+
+// model Attendance {
+//   id         Int      @id @default(autoincrement())
+//   checkIn    DateTime
+//   checkOut   DateTime?
+
+//   status     String @default("pending")
+
+  
+// }
+
+enum Role {
+  ADMIN
+  EMPLOYEE
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+  PENDING
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+
+  role      Role     @default(EMPLOYEE)
+
+  employee  Employee?
+}
+
+model Employee {
+  id          Int      @id @default(autoincrement())
+
+  name        String
+  position    String
+  department  String
+
+  phone       String?
+
+  joinDate    DateTime @default(now())
+
+  status      EmployeeStatus @default(ACTIVE)
+
+  description String?
+
+  userId      Int? @unique
+  user        User? @relation(fields: [userId], references: [id])
+
+  attendances Attendance[]
+
+  createdAt   DateTime @default(now())
+}
+
+model Attendance {
+  id          Int      @id @default(autoincrement())
+
+  checkIn     DateTime
+  checkOut    DateTime?
+
+  status      AttendanceStatus @default(PRESENT)
+
+  employeeId  Int
+
+  employee    Employee @relation(fields: [employeeId], references: [id])
+
+  createdAt   DateTime @default(now())
+}

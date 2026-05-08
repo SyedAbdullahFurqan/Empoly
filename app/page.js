@@ -1,65 +1,85 @@
-import Image from "next/image";
+import Ul from "../component/Ul";
 
 export default function Home() {
+// leet coode problem 2
+// let fake=(p) =>{
+//   let d=0;
+
+//   return {
+//     increment: function(s) {
+//       d=p+1
+//     return d;
+//     },
+    
+//     decrment :function(s) {
+//   d=p-1
+//   return d;
+
+// },
+//    reset :function(s) {
+//   d=0
+//   return d;
+
+// }
+// }
+
+
+
+
+
+// const res=fake(5)
+// console.log(res.increment())
+// console.log(res.decrment())
+// console.log(res.reset())
+
+// leet coode problem 2
+// var expect = function(val) {
+//     let d=val
+
+// return {
+//   toBe :function(p){
+// if(d===p){
+
+// return true
+// }else{
+//     throw("Not Equal")
+// }
+
+// },
+// not :function(p){
+
+// if(d!==p){
+// return true
+
+// }
+// else{
+//     throw("Equal")
+// }
+// }
+
+
+// };}
+// const s=expect(5).toBe(2)
+// console.log(s,"to be")
+// const s1=expect(5).not(6)
+// console.log(s1,"not to be")
+
+
+
+
+const datse= new Date()
+console.log(datse.getDate() + "date")
+console.log(datse.toLocaleDateString('en-us',{ year:"numeric", month:"long",hour:"2-digit",minute:"2-digit",hour12:true}) + "date")
+const time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+console.log(time);
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+
+    <>
+
+
+
+     
+    </>
   );
 }
